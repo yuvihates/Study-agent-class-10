@@ -206,36 +206,156 @@ def today_study_seconds():
 # ----------------------------- Theme / CSS -----------------------------
 
 theme = DATA["settings"].get("theme", "Night")
+
 if theme == "Desert":
-    bg, panel, accent, accent2, fg, muted = "#17191D", "#242126", "#D8C4A0", "#C46B35", "#F2EBDD", "#B9AE9D"
+    bg = "#D8C4A0"       # Dune sand
+    panel = "#C6AE88"
+    accent = "#702D3B"   # Burgundy
+    accent2 = "#C46B35"  # Burnt orange
+    fg = "#17191D"       # Charcoal text
+    muted = "#51483F"
+    sidebar_bg = "#C6AE88"
 else:
-    bg, panel, accent, accent2, fg, muted = "#11151D", "#1B2230", "#8BA6D9", "#526B4D", "#E9EDF5", "#AAB4C5"
+    bg = "#17191D"       # Charcoal
+    panel = "#263F61"    # Space blue
+    accent = "#526B4D"   # Doomsday green
+    accent2 = "#C46B35"  # Burnt orange
+    fg = "#F2F0E9"
+    muted = "#B7B9B5"
+    sidebar_bg = "#11151D"
 
 st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root {{ color-scheme: dark; }}
-.stApp {{ background: radial-gradient(circle at 80% 0%, #263F6133, transparent 34%), {bg}; color: {fg}; font-family: 'Manrope', sans-serif; }}
-[data-testid="stSidebar"] {{ background: #10141c; border-right: 1px solid #ffffff16; }}
-[data-testid="stHeader"] {{ background: transparent; }}
-h1,h2,h3 {{ letter-spacing: -0.04em; color: {fg}; }}
-p, label, span {{ color: inherit; }}
-small, .muted {{ color: {muted}; }}
-.hero {{ padding: 1.4rem 1.5rem; border: 1px solid #ffffff1c; border-radius: 18px; background: linear-gradient(120deg, {panel}, #263F6140); }}
-.eyebrow {{ color: {accent}; font-family: 'DM Mono', monospace; letter-spacing: .15em; font-size: .72rem; }}
-.metric {{ background: {panel}; border: 1px solid #ffffff16; border-radius: 15px; padding: 1rem 1.1rem; min-height: 112px; }}
-.metric-label {{ color: {muted}; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }}
-.metric-value {{ font-size: 1.8rem; font-weight: 800; margin-top: .3rem; color: {fg}; }}
-.agent {{ background: linear-gradient(145deg, {panel}, #263F6140); border: 1px solid #ffffff20; border-radius: 18px; padding: 1.2rem; min-height: 170px; }}
-.agent-name {{ font-size: 1.35rem; font-weight: 800; }}
-.tag {{ display:inline-block; border:1px solid {accent}66; color:{accent}; border-radius:30px; padding:.18rem .55rem; font-size:.7rem; font-family:'DM Mono',monospace; }}
-hr {{ border-color: #ffffff1c; }}
-.stButton>button {{ border-radius: 10px; border: 1px solid #ffffff24; font-weight: 700; }}
-.stButton>button[kind="primary"] {{ background: {accent}; color: #11151D; border: none; }}
-div[data-testid="stProgressBar"] > div > div {{ background: {accent}; }}
-div[data-testid="stMetric"] {{ background: {panel}; padding: .8rem; border-radius: 12px; border: 1px solid #ffffff16; }}
-.stTextArea textarea, .stTextInput input, .stSelectbox div[data-baseweb="select"] {{ background: {panel}; }}
-footer {{ visibility: hidden; }}
+
+:root {{
+    color-scheme: {'light' if theme == 'Desert' else 'dark'};
+}}
+
+.stApp {{
+    background: {bg};
+    color: {fg};
+    font-family: 'Manrope', sans-serif;
+}}
+
+[data-testid="stSidebar"] {{
+    background: {sidebar_bg};
+    border-right: 1px solid {accent}66;
+}}
+
+[data-testid="stHeader"] {{
+    background: transparent;
+}}
+
+h1, h2, h3, h4 {{
+    color: {fg};
+    letter-spacing: -0.035em;
+}}
+
+p, label, [data-testid="stMarkdownContainer"] {{
+    color: {fg};
+}}
+
+small, .muted, [data-testid="stCaptionContainer"] {{
+    color: {muted};
+}}
+
+.hero, .agent, .metric {{
+    background: {panel};
+    border: 1px solid {accent}66;
+    border-radius: 16px;
+    color: {fg};
+    padding: 18px;
+}}
+
+.hero {{
+    background: linear-gradient(120deg, {panel}, {accent}22);
+}}
+
+.agent {{
+    background: linear-gradient(145deg, {panel}, {accent}20);
+    min-height: 170px;
+}}
+
+.eyebrow {{
+    color: {accent};
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 3px;
+    font-size: .72rem;
+}}
+
+.metric-label {{
+    color: {muted};
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}}
+
+.metric-value {{
+    color: {fg};
+    font-size: 1.8rem;
+    font-weight: 800;
+}}
+
+.tag {{
+    display: inline-block;
+    border: 1px solid {accent}88;
+    color: {accent};
+    border-radius: 30px;
+    padding: .18rem .55rem;
+    font-size: .7rem;
+    font-family: 'DM Mono', monospace;
+}}
+
+.stButton > button {{
+    background: {accent};
+    color: #FFFFFF;
+    border: 1px solid {accent};
+    border-radius: 10px;
+    font-weight: 700;
+}}
+
+.stButton > button:hover {{
+    background: {accent2};
+    color: #FFFFFF;
+    border-color: {accent2};
+}}
+
+.stButton > button:focus {{
+    border-color: {accent2};
+    box-shadow: 0 0 0 2px {accent2}55;
+}}
+
+.stTextInput input,
+.stTextArea textarea,
+[data-baseweb="select"] > div {{
+    background: {panel};
+    color: {fg};
+    border-color: {accent}88;
+}}
+
+[data-testid="stMetric"] {{
+    background: {panel};
+    border: 1px solid {accent}55;
+    border-radius: 12px;
+}}
+
+[data-testid="stProgressBar"] > div > div {{
+    background: {accent};
+}}
+
+[data-testid="stExpander"] {{
+    border: 1px solid {accent}55;
+    border-radius: 12px;
+}}
+
+hr {{
+    border-color: {accent}66;
+}}
+
+footer {{
+    visibility: hidden;
+}}
 </style>
 """, unsafe_allow_html=True)
 
