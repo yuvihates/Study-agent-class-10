@@ -828,3 +828,38 @@ elif page == "Settings":
 
 st.divider()
 st.caption("APARA VIDYA · CLASS X · Academic Intelligence System")
+# ============================================================
+# APARA VIDYA | DAILY REFLECTION
+# ============================================================
+
+st.divider()
+st.header("📓 Daily Reflection")
+
+today = date.today().isoformat()
+
+if "daily_notes" not in st.session_state:
+    st.session_state.daily_notes = ""
+
+st.caption(f"Progress journal | {today}")
+
+daily_notes = st.text_area(
+    "What did you accomplish today?",
+    value=st.session_state.daily_notes,
+    placeholder="Topics studied, concepts understood, mistakes, pending work...",
+    height=150,
+    key="daily_reflection"
+)
+
+if st.button("Save Daily Reflection"):
+    DATA.setdefault("daily_logs", {})
+    DATA["daily_logs"][today] = daily_notes
+    save_data(DATA)
+    st.success("Daily reflection saved.")
+
+st.subheader("Previous Reflections")
+
+logs = DATA.get("daily_logs", {})
+
+for log_date, notes in sorted(logs.items(), reverse=True):
+    with st.expander(log_date):
+        st.write(notes)
