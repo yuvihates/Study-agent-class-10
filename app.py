@@ -81,3 +81,13 @@ Instructions:
 
             except Exception as e:
                 st.error(f"Something went wrong: {e}")
+st.subheader("📚 Upload Sample Papers")
+
+uploaded_files = st.file_uploader(
+    "Choose your sample paper PDFs",
+    type=["pdf"],
+    accept_multiple_files=True
+)
+
+if uploaded_files:
+    st.success(f"{len(uploaded_files)} PDF(s) uploaded.")
